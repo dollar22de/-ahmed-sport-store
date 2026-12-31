@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHMED SPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff;color:#111}
+button,input,select,textarea{font:inherit}
+header{background:#080808;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;animation:shine 2s infinite alternate}
+@keyframes shine{to{text-shadow:0 0 15px white}}
+nav{display:flex;gap:12px}
+nav button{background:none;border:0;color:white}
+.hero{background:#111;color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:clamp(35px,8vw,65px);margin:0}
+.hero p{color:#bbb}
+.btn{background:#111;color:white;border:0;padding:12px 20px;cursor:pointer}
+.white-btn{background:white;color:#111;border:0;padding:13px 25px;margin-top:15px}
+section{padding:30px 5%}
+h2{text-align:center}
+.page{display:none;padding:25px 5%;min-height:70vh}
+.page.active{display:block}
+.categories{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.categories button{padding:10px 15px;border:1px solid #111;background:white}
+.categories button.active{background:#111;color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{border:1px solid #ddd}
+.product img{width:100%;height:190px;object-fit:cover;background:#eee}
+.info{padding:10px}
+.info button{width:100%;margin-top:10px}
+.price{font-weight:bold}
+.old{color:#888;text-decoration:line-through;font-size:13px;margin-left:5px}
+.page-btn{margin-bottom:18px}
+.panel{max-width:600px;margin:15px auto;border:1px solid #ddd;padding:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:bold;margin-bottom:7px}
+.field input:not([type=file]),.field select,.field textarea{width:100%;padding:12px;border:1px solid #bbb}
+.field textarea{min-height:75px}
+.sizes{display:flex;flex-wrap:wrap;gap:12px}
+.sizes label{font-weight:normal}
+.preview{display:none;width:150px;height:150px;object-fit:cover;margin-top:12px;border:1px solid #ddd}
+.file-label{display:block;background:#111;color:white;text-align:center;padding:15px;cursor:pointer}
+#pImage{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.floating{position:fixed;bottom:18px;left:15px;border:0;border-radius:30px;background:#111;color:white;padding:15px;z-index:8}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ddd}
+.item img{width:65px;height:65px;object-fit:cover}
+.item div{flex:1}
+footer{background:#111;color:white;text-align:center;padding:25px;margin-top:30px}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AHMED SPORT</div>
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('shop')">المنتجات</button>
+<button onclick="show('login')">المدير</button>
+</nav>
+</header>
+
+<div id="home" class="page active" style="padding:0">
+<div class="hero">
+<h1>AHMED SPORT</h1>
+<p>أناقة رجالية بأسلوب مختلف</p>
+<button class="white-btn" onclick="show('shop')">تسوق الآن</button>
+</div>
+<section>
+<h2>أقسام المتجر</h2>
+<div class="categories" id="homeCategories"></div>
+</section>
+<section>
+<h2>أحدث المنتجات</h2>
+<div class="products" id="homeProducts"></div>
+</section>
+</div>
+
+<div id="shop" class="page">
+<button class="btn page-btn" onclick="show('home')">رجوع</button>
+<h2>المنتجات</h2>
+<div class="categories" id="shopCategories"></div><br>
+<div class="products" id="shopProducts"></div>
+</div>
+
+<div id="details" class="page">
+<button class="btn page-btn" onclick="show('shop')">رجوع</button>
+<div id="detailsContent"></div>
+</div>
+
+<div id="cart" class="page">
+<button class="btn page-btn" onclick="show('shop')">متابعة التسوق</button>
+<h2>سلة المشتريات</h2>
+<div id="cartItems"></div>
+<h3 id="total"></h3>
+<button class="btn" style="width:100%" onclick="show('checkout')">إتمام الطلب</button>
+</div>
+
+<div id="checkout" class="page">
+<button class="btn page-btn" onclick="show('cart')">رجوع</button>
+<div class="panel">
+<h2>بيانات التوصيل</h2>
+<form id="orderForm">
+<div class="field"><label>الاسم الكامل</label><input id="customerName" required></div>
+<div class="field"><label>رقم الهاتف</label><input id="phone" type="tel" maxlength="11" required placeholder="07XXXXXXXXX"></div>
+<div class="field"><label>المحافظة</label>
+<select id="province" required>
+<option value="">اختر المحافظة</option>
+<option>نينوى</option><option>بغداد</option><option>البصرة</option><option>أربيل</option><option>دهوك</option><option>كركوك</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كربلاء</option><option>النجف</option><option>بابل</option><option>واسط</option><option>ميسان</option><option>ذي قار</option><option>المثنى</option><option>القادسية</option><option>السليمانية</option>
+</select></div>
+<div class="field"><label>المنطقة</label><input id="area" required></div>
+<div class="field"><label>العنوان بالتفصيل</label><textarea id="address" required></textarea></div>
+<div class="field"><label>أعد كتابة العنوان</label><textarea id="address2" required></textarea></div>
+<button class="btn" style="width:100%">تأكيد الطلب</button>
+</form>
+</div>
+</div>
+
+<div id="login" class="page">
+<button class="btn page-btn" onclick="show('home')">رجوع</button>
+<div class="panel">
+<h2>دخول المدير</h2>
+<div class="field"><label>اسم المستخدم</label><input id="username"></div>
+<div class="field"><label>كلمة المرور</label><input id="password" type="password"></div>
+<button class="btn" style="width:100%" onclick="login()">دخول</button>
+<p>دخول تجريبي: admin / 1234</p>
+</div>
+</div>
+
+<div id="admin" class="page">
+<button class="btn page-btn" onclick="show('home')">الرئيسية</button>
+<div class="panel">
+<h2>إضافة منتج</h2>
+<div class="field"><label>اسم المنتج</label><input id="pName"></div>
+<div class="field"><label>القسم</label>
+<select id="pCategory">
+<option>تيشيرتات</option><option>بناطيل</option><option>هوديز</option><option>أطقم رياضية</option><option>قمصان</option><option>أحذية</option><option>إكسسوارات</option>
+</select></div>
+<div class="field"><label>السعر الحالي</label><input id="pPrice" type="number" min="1"></div>
+<div class="field"><label>السعر القديم (اختياري)</label><input id="pOld" type="number" min="0"></div>
+
+<div class="field">
+<label>صورة المنتج</label>
+<label class="file-label" for="pImage">📷 اختيار صورة من الهاتف</label>
+<input id="pImage" type="file" accept="image/*">
+<img id="preview" class="preview" alt="معاينة الصورة">
+</div>
+
+<div class="field">
+<label>المقاسات</label>
+<div class="sizes">
+<label><input type="checkbox" name="size" value="S"> S</label>
+<label><input type="checkbox" name="size" value="M"> M</label>
+<label><input type="checkbox" name="size" value="L"> L</label>
+<label><input type="checkbox" name="size" value="XL"> XL</label>
+<label><input type="checkbox" name="size" value="XXL"> XXL</label>
+<label><input type="checkbox" name="size" value="XXXL"> XXXL</label>
+<label><input type="checkbox" name="size" value="بدون مقاس"> بدون مقاس</label>
+</div>
+</div>
+<button class="btn" style="width:100%" onclick="addProduct()">إضافة المنتج</button>
+</div>
+<div class="panel"><h2>إدارة المنتجات</h2><div id="adminProducts"></div></div>
+</div>
+
+<button class="floating" onclick="show('cart')">🛒 السلة <span id="count">0</span></button>
+<footer>AHMED SPORT © 2026</footer>
+
+<script>
+let products=JSON.parse(localStorage.getItem("as_products")||"[]");
+let cart=JSON.parse(localStorage.getItem("as_cart")||"[]");
+let selectedImage="";
+let category="الكل";
+
+const categories=["الكل","تيشيرتات","بناطيل","هوديز","أطقم رياضية","قمصان","أحذية","إكسسوارات"];
+
+function save(){
+localStorage.setItem("as_products",JSON.stringify(products));
+localStorage.setItem("as_cart",JSON.stringify(cart));
+}
+function show(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+if(id==="shop")renderShop();
+if(id==="admin")renderAdmin();
+if(id==="cart")renderCart();
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(n){return Number(n).toLocaleString("en-US")+" د.ع"}
+function card(p){
+return `<div class="product"><img src="${p.img}" alt="${safe(p.name)}"><div class="info"><b>${safe(p.name)}</b><p>${p.old>p.price?`<span class="old">${money(p.old)}</span>`:""}<span class="price">${money(p.price)}</span></p><button class="btn" onclick="details('${p.id}')">عرض المنتج</button></div></div>`;
+}
+function categoryButtons(target){
+document.getElementById(target).innerHTML=categories.map(c=>`<button class="${c===category?'active':''}" onclick="filter('${c}')">${c}</button>`).join("");
+}
+function filter(c){category=c;show("shop")}
+function renderHome(){
+categoryButtons("homeCategories");
+document.getElementById("homeProducts").innerHTML=products.slice(0,8).map(card).join("")||"لا توجد منتجات بعد";
+}
+function renderShop(){
+categoryButtons("shopCategories");
+let list=category==="الكل"?products:products.filter(p=>p.category===category);
+document.getElementById("shopProducts").innerHTML=list.map(card).join("")||"لا توجد منتجات بهذا القسم";
+}
+function details(id){
+let p=products.find(x=>x.id===id);if(!p)return;
+document.getElementById("detailsContent").innerHTML=`<div class="panel"><img src="${p.img}" style="width:100%;max-height:350px;object-fit:contain"><h2>${safe(p.name)}</h2><h3>${money(p.price)}</h3><div class="field"><label>المقاس</label><select id="chosenSize">${p.sizes.map(s=>`<option>${safe(s)}</option>`).join("")}</select></div><div class="field"><label>الكمية</label><input id="qty" type="number" min="1" value="1"></div><button class="btn" style="width:100%" onclick="addCart('${p.id}')">إضافة للسلة</button></div>`;
+show("details");
+}
+function addCart(id){
+let size=document.getElementById("chosenSize").value;
+let qty=Number(document.getElementById("qty").value);
+if(qty<1||!Number.isInteger(qty)){alert("أدخل كمية صحيحة");return}
+let old=cart.find(x=>x.id===id&&x.size===size);
+if(old)old.qty+=qty;else cart.push({id,size,qty});
+save();updateCount();alert("تمت الإضافة للسلة");show("shop");
+}
+function updateCount(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function renderCart(){
+let html="",total=0;
+cart=cart.filter(x=>products.some(p=>p.id===x.id));
+cart.forEach((x,i)=>{
+let p=products.find(y=>y.id===x.id);total+=p.price*x.qty;
+html+=`<div class="item"><img src="${p.img}"><div><b>${safe(p.name)}</b><p>${safe(x.size)} | الكمية ${x.qty}</p>${money(p.price*x.qty)}</div><button onclick="removeItem(${i})">حذف</button></div>`;
+});
+document.getElementById("cartItems").innerHTML=html||"السلة فارغة";
+document.getElementById("total").textContent="المجموع: "+money(total);
+save();updateCount();
+}
+function removeItem(i){cart.splice(i,1);save();renderCart()}
+function login(){
+if(username.value==="admin"&&password.value==="1234")show("admin");
+else alert("بيانات الدخول غير صحيحة");
+}
+
+/* فتح منتقي الصور مباشرة */
+const imageInput=document.getElementById("pImage");
+imageInput.addEventListener("change",function(){
+const file=this.files&&this.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){alert("الملف ليس صورة");this.value="";return}
+const reader=new FileReader();
+reader.onload=function(e){
+const img=new Image();
+img.onload=function(){
+const canvas=document.createElement("canvas");
+let w=img.width,h=img.height,max=800;
+if(w>h&&w>max){h=h*max/w;w=max}
+else if(h>max){w=w*max/h;h=max}
+canvas.width=Math.round(w);canvas.height=Math.round(h);
+canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+selectedImage=canvas.toDataURL("image/jpeg",0.7);
+const preview=document.getElementById("preview");
+preview.src=selectedImage;preview.style.display="block";
+};
+img.src=e.target.result;
+};
+reader.readAsDataURL(file);
+});
+
+function addProduct(){
+let name=document.getElementById("pName").value.trim();
+let price=Number(document.getElementById("pPrice").value);
+let old=Number(document.getElementById("pOld").value)||0;
+let cat=document.getElementById("pCategory").value;
+let sizes=[...document.querySelectorAll('input[name="size"]:checked')].map(x=>x.value);
+if(!name||price<=0||!selectedImage||sizes.length===0){
+alert("أكمل البيانات واختر صورة ومقاساً");return;
+}
+let p={id:String(Date.now()),name,price,old,category:cat,sizes,img:selectedImage};
+products.unshift(p);
+try{save()}catch(e){products.shift();alert("مساحة التخزين غير كافية، اختر صورة أصغر");return}
+document.getElementById("pName").value="";
+document.getElementById("pPrice").value="";
+document.getElementById("pOld").value="";
+imageInput.value="";
+selectedImage="";
+document.getElementById("preview").style.display="none";
+document.querySelectorAll('input[name="size"]').forEach(x=>x.checked=false);
+renderAdmin();renderHome();alert("تمت إضافة المنتج");
+}
+function renderAdmin(){
+document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="item"><img src="${p.img}"><div><b>${safe(p.name)}</b><p>${money(p.price)}</p></div><button onclick="deleteProduct('${p.id}')">حذف</button></div>`).join("")||"لا توجد منتجات";
+}
+function deleteProduct(id){
+if(!confirm("حذف المنتج؟"))return;
+products=products.filter(p=>p.id!==id);
+cart=cart.filter(x=>x.id!==id);
+save();renderAdmin();renderHome();updateCount();
+}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(!/^07[0-9]{9}$/.test(phone.value.trim())){alert("رقم الهاتف يجب أن يكون 11 رقماً ويبدأ بـ 07");return}
+if(address.value.trim()!==address2.value.trim()){alert("العنوانان غير متطابقين");return}
+if(!cart.length){alert("السلة فارغة");return}
+alert("هذه نسخة تجريبية. الطلب لم يُرسل إلى صاحب المتجر لعدم وجود خادم استقبال.");
+cart=[];save();updateCount();this.reset();show("home");
+});
+renderHome();renderShop();updateCount();
+</script>
+</body>
+</html>
